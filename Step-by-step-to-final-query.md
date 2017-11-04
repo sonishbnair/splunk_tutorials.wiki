@@ -16,3 +16,8 @@
 ## 5. Replace null values in the field with fillnull
    - replacing _null _value in the field Replication_QC_ID with "None"
    - _`fillnull value="None" Replication_QC_ID`_
+
+## 6. Rename default field name with user friendly names
+   - _`rename _time as Time`_
+
+

@@ -3,10 +3,12 @@
 
 2. Extract field using splunk regular expression.
    - extracted "Replication_QCStatus_Title"
-   - add extracted field in query by using the "rex" key._rex "^(?:[^\[\n]*\[){4}(?P<Replication_QCStatus_Title>[^\]]+)"_.
+   - add extracted field in query by using the "rex" key._`rex "^(?:[^\[\n]*\[){4}(?P<Replication_QCStatus_Title>[^\]]+)"`_.
    - Continue extract other fields and add to query.
 
 3. Replace the extracted field value with replace method.
-   - 
-   - _eval P2M_Replication_QCStatus=replace(P2M_Replication_QCStatus, "QCing status", "")_
+   - _`eval P2M_Replication_QCStatus=replace(P2M_Replication_QCStatus, "QCing status", "")`_
+
+4. Change _time to the format which is readable format.
+   - `_eval _time = strftime(_time, "%m/%d/%y %H:%M:%S")_`
 
